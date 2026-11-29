@@ -63,15 +63,12 @@ En ejercicios de Chi cuadrado (Independencia, Homogeneidad), McNemar, Índice de
      Es favorable implementar [el sistema / lenguaje / algoritmo / opción], porque a mostrado efectividad en los datos mostrados y en sus respectivas pruebas, uno de los factores fue [la reducción de porcentajes de errores (X%) / el mayor porcentaje de éxito o coincidencia (X%)].
      ```
 
-## 3. Generación de Tablas SPSS
-- Utilizar Playwright y CSS fiel a IBM SPSS Statistics 26-29 (bordes azul marino `#103B60`, cabecera gris azulada `#E8ECEF`, flecha roja de navegación `►`, fuente Arial 11px) guardadas en PNG e insertadas en el Word.
+## 3. Generación de Tablas SPSS (Sin gráficos adicionales)
+- Utilizar Playwright a escala `2x` y CSS fiel al visor de IBM SPSS Statistics (`#264A60` en encabezados y etiquetas, `#E0E0E0` en columna lateral de variables, `#F7F8FA` en celdas de datos, bordes `#152935` y `#D0D0D0`, fuente Arial) guardadas en PNG e insertadas en el Word.
+- No añadir gráficos de barras o dispersión externos, para que el documento parezca elaborado íntegramente por el estudiante en SPSS.
+- En **Regresiones No Lineales (Estimación curvilínea)** seguir el formato del docente en clase: ecuación $y = b_0 + b_1 x + b_2 x^2$, reemplazo numérico paso a paso y tabla SPSS `Resumen de modelo y estimaciones de parámetro`.
 
-## 4. Scripts y Herramientas del Repositorio
-- `generate_kruskal_images.py`: Genera capturas de tablas SPSS nítidas y auténticas.
-- `build_kruskal_doc.py`: Ensambla el documento Word `.docx` con espaciado óptimo y exporta automáticamente a `.pdf` vía Word COM automation.
-
-## 5. Generación Obligatoria de Archivos SPSS (.SAV y .SPV) por Ejercicio
-Por cada ejercicio del documento resuelto, es mandatorio generar y colocar en la carpeta `Spss Archivos/` (o subcarpeta designada):
-- **Archivo de datos (.sav):** Archivo con la estructura de variables, medidas y etiquetas de valor (e.g. `Ejercicio0X_GF.sav`), usando `pyreadstat`. Las siglas `_GF` representan las iniciales de Gian Franco.
-- **Archivo de información de resultados SPSS (.spv / .sps):** Archivo de visor de salida de SPSS (`Ejercicio0X.spv`) y/o sintaxis oficial de SPSS (`Ejercicio0X.sps`) que replica paso a paso los comandos ejecutados para obtener los resultados.
+## 4. Regla de Entrega por Defecto (Solo Word `.docx`) y Archivos SPSS bajo Solicitud
+- **Entrega por defecto:** Cuando el usuario envíe un documento (Word o PDF) para resolver, compilar y entregar **únicamente el archivo Word (`.docx`) resuelto** preservando el 100% del formato institucional.
+- **Archivos SPSS (`.sav` y `.spv`) bajo solicitud:** Generar y entregar los archivos `Ejercicio0X_GF.sav` (datos con etiquetas de valor usando `pyreadstat`) y `Ejercicio0X.spv` (visor de resultados, sin crear archivos `.sps`) **solo cuando el usuario los pida explícitamente**.
 

@@ -35,14 +35,14 @@ Cuando el usuario proporcione un documento Word (.docx), PDF o texto con ejercic
      - Prueba no paramétrica **Kruskal-Wallis** ($H$, gl, $p$-valor asintótico, rangos promedio) si falla la normalidad en algún grupo ($p < \alpha$).
      - Prueba paramétrica **ANOVA** ($F$, gl, $p$-valor, medias cuadráticas) y post hoc **Tukey** si se cumple la normalidad en todos los grupos ($p \ge \alpha$).
 
-2. **Generación de Tablas con Estilo SPSS Auténtico:**
-   - No usar tablas genéricas de Word.
-   - Utilizar el motor de renderizado HTML + Playwright (como en `generate_kruskal_images.py` o `generate_spss_images.py`) para producir imágenes `.png` idénticas a las salidas de IBM SPSS Statistics 26-29:
-     - Cabecera con bordes azul marino (`#103B60`), fondo gris azulado (`#E8ECEF`), flecha roja de navegación (`►`), fuente Arial.
-   - Generar para cada ejercicio:
-     - `Informe` (Descriptivos)
-     - `Pruebas de normalidad` (Shapiro-Wilk)
-     - `Rangos` y `Estadísticos de prueba` (Kruskal-Wallis) O `ANOVA` y `Comparaciones múltiples` (Tukey).
+2. **Generación de Tablas con Estilo SPSS Auténtico (Sin gráficos adicionales):**
+   - No usar tablas genéricas de Word ni agregar gráficos de barras/dispersión externos para que el documento parezca hecho 100% por el estudiante en IBM SPSS.
+   - Utilizar el motor de renderizado HTML + Playwright (como en `generate_corr_reg_images.py`, `generate_chi2_part2_images.py` o `generate_kruskal_images.py`) a escala `2x` para producir imágenes `.png` idénticas a las salidas del visor de IBM SPSS Statistics 26-29:
+     - Encabezados y etiquetas en azul pizarra (`#264A60`), columna lateral gris suave (`#E0E0E0`), celdas de datos en `#F7F8FA`, bordes de tabla `#152935` y `#D0D0D0`, título centrado en negrita (`#000000`), fuente Arial.
+   - Generar para cada ejercicio únicamente las tablas SPSS correspondientes:
+     - Pruebas de medias/medianas: `Informe` (Descriptivos), `Pruebas de normalidad` (Shapiro-Wilk), `Rangos` y `Estadísticos de prueba` (Kruskal-Wallis / Mann-Whitney / Wilcoxon) O `ANOVA` y `Comparaciones múltiples` (Tukey).
+     - Tablas de contingencia: `Tabla cruzada` y `Pruebas de chi-cuadrado` / `Medidas simétricas` (Kappa).
+     - Correlaciones y Regresiones: `Pruebas de normalidad`, `Correlaciones` (Pearson o Rho de Spearman), `Resumen del modelo` + `ANOVA` + `Coeficientes` (Regresión lineal simple y múltiple / variables Dummy) y `Resumen de modelo y estimaciones de parámetro` (Regresión no lineal / Estimación curvilínea con ecuación $y = b_0 + b_1 x + b_2 x^2$).
 
 3. **Estructura Estricta de Resolución (Paso a Paso):**
    - **Paso 1: Formación de hipótesis**
@@ -89,20 +89,19 @@ Cuando el usuario proporcione un documento Word (.docx), PDF o texto con ejercic
          Es favorable implementar [el sistema / lenguaje / algoritmo / opción], porque a mostrado efectividad en los datos mostrados y en sus respectivas pruebas, uno de los factores fue [la reducción de porcentajes de errores (X%) / el mayor porcentaje de éxito o coincidencia (X%)].
          ```
 
-4. **Compilación de Documentos Finales:**
-   - Usar `python-docx` para compilar el archivo `.docx` en formato A4 con encabezado institucional:
+4. **Compilación y Entrega del Documento Word (.docx por defecto):**
+   - Usar `python-docx` para compilar el archivo `.docx` en formato A4 conservando el 100% del formato original y encabezado institucional:
      ```text
      Universidad Privada de Tacna
      Facultad de Ingeniería
      Escuela Profesional de Ingeniería de Sistemas
      ```
-   - Exportar a `.pdf` nativo de Microsoft Word mediante `win32com.client` para un resultado limpio y uniforme.
-   - Proporcionar siempre enlaces markdown clickeables tanto al `.docx` como al `.pdf`.
+   - **REGLA DE ENTREGA POR DEFECTO:** Cuando el usuario pase un documento (Word o PDF) para resolver, **entregar por defecto únicamente el archivo Word (`.docx`) resuelto** con enlace markdown clickeable. Solo exportar a `.pdf` si el usuario lo solicita explícitamente.
 
-5. **Generación Obligatoria de Archivos SPSS por Ejercicio (.sav y .spv):**
-   - Para cada ejercicio contenido en el documento resuelto, se DEBEN generar obligatoriamente los archivos correspondientes dentro de la carpeta `Spss Archivos/` (o subcarpeta designada):
-     1. **Archivo de Datos (.sav):** Archivo nativo de SPSS generado con `pyreadstat` estructurando todas las variables, tipos de datos, escalas de medida y etiquetas de valor (Value Labels), nombrado obligatoriamente: `Ejercicio0X_GF.sav` (donde `_GF` son las iniciales del estudiante Gian Franco).
-     2. **Archivo de Información de SPSS (.spv / .sps):** Archivo de visor de resultados SPSS (`Ejercicio0X.spv`) y/o sintaxis reproducible (`Ejercicio0X.sps`) con las órdenes y salidas de los procedimientos estadísticos ejecutados.
+5. **Generación de Archivos SPSS (.sav y .spv — Solo bajo solicitud del usuario):**
+   - **Únicamente cuando el usuario pida los archivos de SPSS**, generar para cada ejercicio dentro de la carpeta `Spss Archivos/` (o subcarpeta designada):
+     1. **Archivo de Datos (.sav):** Archivo nativo de SPSS generado con `pyreadstat` estructurando todas las variables, tipos de datos, escalas de medida y etiquetas de valor (Value Labels), nombrado: `Ejercicio0X_GF.sav` (donde `_GF` son las iniciales del estudiante Gian Franco).
+     2. **Archivo de Visor de Resultados de SPSS (.spv):** Archivo de visor de resultados SPSS (`Ejercicio0X.spv`), **sin crear archivos `.sps`** a menos que el usuario lo pida expresamente.
 
 ---
 
