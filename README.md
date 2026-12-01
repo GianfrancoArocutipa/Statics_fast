@@ -36,8 +36,8 @@ Y dejará el entorno 100% operativo sin que tengas que teclear ningún comando m
 2. Pasa el archivo `.docx` o enunciado de los ejercicios:
    > *"Resuelve este documento: @[Guia_Ejercicios.docx]"*
 3. La IA automáticamente:
-   - Extraerá los datos numéricos.
+   - Extraerá los datos numéricos o categóricos.
    - Verificará supuestos (Shapiro-Wilk para normalidad y Levene para varianzas).
-   - Elegirá la prueba correcta (Kruskal-Wallis para no paramétricas o ANOVA + Tukey para paramétricas).
-   - Generará las tablas SPSS en PNG.
-   - Compilará y entregará el informe en `.docx` y `.pdf` con conclusiones directas.
+   - Aplicará la prueba correspondiente (ANOVA, Kruskal-Wallis, Mann-Whitney, Wilcoxon, Chi cuadrado, McNemar, Kappa, Fisher, Correlación de Pearson/Spearman, Regresión lineal simple/múltiple/Dummy o Regresión no lineal).
+   - Generará únicamente las tablas auténticas de IBM SPSS en PNG (sin gráficos adicionales) y respetará las plantillas de conclusión del docente.
+   - Compilará y entregará por defecto el informe resuelto en `.docx` preservando el 100% del formato original (y generará `.sav` / `.spv` o `.pdf` si se lo pides).
